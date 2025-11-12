@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">✏️ Editar Ruta: {{ ruta.clave_ruta }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Clave de Ruta *</label>
+                            <input type="text" class="form-control" name="clave_ruta" 
+                                   value="{{ ruta.clave_ruta }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre de Ruta *</label>
+                            <input type="text" class="form-control" name="nombre_ruta" 
+                                   value="{{ ruta.nombre_ruta }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Terminal Origen *</label>
+                            <input type="text" class="form-control" name="terminal_origen" 
+                                   value="{{ ruta.terminal_origen }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Terminal Destino *</label>
+                            <input type="text" class="form-control" name="terminal_destino" 
+                                   value="{{ ruta.terminal_destino }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Distancia (km) *</label>
+                            <input type="number" class="form-control" name="distancia_km" 
+                                   value="{{ ruta.distancia_km }}" required step="0.1" min="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Duración Estimada (min) *</label>
+                            <input type="number" class="form-control" name="duracion_estimada_min" 
+                                   value="{{ ruta.duracion_estimada_min }}" required min="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Precio Base *</label>
+                            <input type="number" class="form-control" name="precio_base" 
+                                   value="{{ ruta.precio_base }}" required step="0.01" min="0">
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" name="disponible" id="disponible" 
+                               {% if ruta.disponible %}checked{% endif %}>
+                        <label class="form-check-label" for="disponible">Ruta disponible</label>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'ver_rutas' %}" class="btn btn-secondary me-md-2">Cancelar</a>
+                        <button type="submit" class="btn btn-warning">Actualizar Ruta</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

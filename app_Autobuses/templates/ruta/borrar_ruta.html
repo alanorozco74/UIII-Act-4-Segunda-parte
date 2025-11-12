@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">🗑️ Eliminar Ruta</h4>
+            </div>
+            <div class="card-body text-center">
+                <div class="alert alert-warning">
+                    <h5>⚠️ ¿Estás seguro de eliminar esta ruta?</h5>
+                    <p class="mb-0">Esta acción no se puede deshacer.</p>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6>Información de la Ruta:</h6>
+                        <p class="mb-1"><strong>Clave:</strong> {{ ruta.clave_ruta }}</p>
+                        <p class="mb-1"><strong>Ruta:</strong> {{ ruta.nombre_ruta }}</p>
+                        <p class="mb-1"><strong>Trayecto:</strong> {{ ruta.terminal_origen }} → {{ ruta.terminal_destino }}</p>
+                        <p class="mb-1"><strong>Distancia:</strong> {{ ruta.distancia_km }} km</p>
+                        <p class="mb-0"><strong>Precio:</strong> ${{ ruta.precio_base }}</p>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'ver_rutas' %}" class="btn btn-secondary me-md-2">❌ Cancelar</a>
+                        <button type="submit" class="btn btn-danger">🗑️ Sí, Eliminar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

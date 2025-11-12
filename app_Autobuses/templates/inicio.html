@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto text-center">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="display-4 text-primary">🚍 Sistema de Rutas</h1>
+                <p class="lead">Sistema de gestión para administrar rutas de autobuses</p>
+                
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">👁️ Ver Rutas</h5>
+                                <p class="card-text">Consulta la lista completa de rutas registradas</p>
+                                <a href="{% url 'ver_rutas' %}" class="btn btn-primary">Ver Lista</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">➕ Agregar Ruta</h5>
+                                <p class="card-text">Registrar una nueva ruta en el sistema</p>
+                                <a href="{% url 'agregar_ruta' %}" class="btn btn-success">Agregar Nueva</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <img src="https://cdn.pixabay.com/photo/2016/11/22/19/15/road-1850120_640.jpg" 
+                         alt="Rutas" class="img-fluid rounded mt-4" style="max-height: 300px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
